@@ -1,0 +1,1 @@
+Copy your actual SDevice .cmd input files into this folder.
