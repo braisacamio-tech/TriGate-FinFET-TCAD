@@ -1,43 +1,48 @@
 3D TRI-GATE n-FinFET — SIMULATION RESULTS
-===========================================
+==========================================
 
-Tool: Synopsys Sentaurus TCAD T-2022.03-SP2
-Device: 3D tri-gate n-channel FinFET
+Tool       : Synopsys Sentaurus TCAD T-2022.03-SP2
+Device     : 3D Tri-Gate n-Channel FinFET
 
-GEOMETRY
---------
-Gate length:              40 nm
-Fin width:                 10 nm
-Fin height:                40 nm
-Gate oxide thickness:      2 nm
-Gate material thickness:  20 nm
-Channel doping:            Boron, 1e16 cm^-3
-Source/drain doping:       Arsenic, 1e20 cm^-3
+1. DEVICE GEOMETRY
+------------------
+Gate length              : 40 nm
+Fin width                : 10 nm
+Fin height               : 40 nm
+Gate oxide thickness     : 2 nm
+Gate material thickness  : 20 nm
+Channel doping           : Boron, 1 × 10^16 cm^-3
+Source/Drain doping      : Arsenic, 1 × 10^20 cm^-3
 
-SIMULATION
-----------
-Zero-bias equilibrium:    Converged
-Drain ramp:                0 V -> 0.05 V
-Gate sweep:                0 V -> 0.8 V
-Source voltage:            0 V
-Drain voltage:             0.05 V
+2. SIMULATION CONDITIONS
+------------------------
+Zero-bias initialization : Converged
+Source voltage (VS)      : 0 V
+Drain voltage (VDS)      : 0.05 V
+Gate voltage sweep (VGS) : 0 V to 0.8 V
 
-FINAL SWEEP POINT
+3. FINAL SIMULATION RESULT
+--------------------------
+Gate voltage             : 0.8 V
+Drain voltage            : 0.05 V
+Drain current (ID)       : 3.721 × 10^-6 A
+                         : 3.721 µA
+Simulation status        : Completed successfully
+
+4. RESULT SUMMARY
 -----------------
-Gate voltage:              0.8 V
-Drain current:             3.721e-6 A (3.721 uA)
-Simulation status:         Completed successfully
+The Id–Vg simulation completed successfully.
+At VGS = 0.8 V and VDS = 0.05 V, the
+simulated drain current was 3.721 µA.
 
-IMPORTANT
----------
-3.721 uA is the drain current at VGS=0.8 V and VDS=0.05 V.
-Do not label it as a standardized ION value until the extraction
-definition and transfer curve have been checked.
+This value represents the final sweep-point current
+and is not a standardized ION extraction.
 
-TO COMPLETE
------------
-[ ] Export the actual Id-Vg curve from SVisual to FinFET_IdVg.png.
-[ ] Record the exact VTH extraction method and value, if extracted.
-[ ] Record IOFF at a clearly stated VGS and VDS, if extracted.
-[ ] Record ION/IOFF only after defining both extraction points.
-[ ] Add the exact SDE, SMesh, and SDevice source scripts to the repository.
+5. FUTURE WORK
+--------------
+- Export the Id–Vg curve from Sentaurus Visual.
+- Extract threshold voltage (VTH).
+- Determine off-state current (IOFF).
+- Calculate the ION/IOFF ratio using defined extraction conditions.
+- Analyse electric-field and carrier-concentration distributions.
+- Study the effect of fin dimensions on device performance.
