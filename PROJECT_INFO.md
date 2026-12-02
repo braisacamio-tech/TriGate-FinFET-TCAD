@@ -104,6 +104,10 @@ TriGate-FinFET-TCAD/
 ## 9. Conclusion
 This project demonstrates the design and electrical characterization of a 3D Tri-Gate FinFET using Synopsys Sentaurus TCAD. It provides practical exposure to semiconductor device modelling, 3D meshing, numerical device simulation, and current-voltage characterization.
 
+## Disclaimer
+
+This project is intended for educational and academic purposes only. Simulation results are based on the defined device structure, doping profiles, physical models, and bias conditions used in Sentaurus TCAD. The reported values are simulation-specific and may differ from experimental or fabricated device characteristics.
+
 **Project Category:** Semiconductor Device Modelling and TCAD Simulation  
 **Technology:** FinFET  
 **Simulation Type:** 3D Device-Level Simulation
