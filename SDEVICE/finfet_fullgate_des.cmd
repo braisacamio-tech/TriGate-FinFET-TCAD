@@ -1,4 +1,3 @@
-
 File {
     Grid    = "../finfet_balanced3_msh.tdr"
     Plot    = "finfet_fullgate_des.tdr"
@@ -14,20 +13,19 @@ Electrode {
 
 Physics {
     Fermi
-    EffectiveIntrinsicDensity(OldSlotboom)
-
     Mobility(
         DopingDep
         HighFieldSaturation
         Enormal
     )
+    EffectiveIntrinsicDensity(OldSlotboom)
 }
 
 Plot {
-    Potential
-    ElectricField
     eDensity
     hDensity
+    Potential
+    ElectricField
     eCurrent
     hCurrent
     Doping
@@ -51,3 +49,5 @@ Solve {
         Poisson Electron Hole
     }
 }
+
+
