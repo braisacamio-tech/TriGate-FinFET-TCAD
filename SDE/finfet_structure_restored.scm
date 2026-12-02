@@ -1,4 +1,3 @@
-
 ; ============================================================
 ; 3D N-CHANNEL FINFET
 ; Sentaurus Structure Editor T-2022.03-SP2
@@ -93,44 +92,64 @@
   "PolySilicon" "R.GateTop")
 
 ; 6. DOPING
-; Channel doping definition confirmed
 
 (sdedr:define-constant-profile
   "Dop.Channel"
   "BoronActiveConcentration"
   1e16)
 
-; Reconstructed source and drain doping definitions
+(sdedr:define-constant-profile-region
+  "Place.Channel"
+  "Dop.Channel"
+  "R.Channel")
 
 (sdedr:define-constant-profile
   "Dop.Source"
   "ArsenicActiveConcentration"
   1e20)
-
-(sdedr:define-constant-profile
-  "Dop.Drain"
-  "ArsenicActiveConcentration"
-  1e20)
-
-; Reconstructed doping placements
-
-(sdedr:define-constant-profile-region
-  "Place.Channel"
-  "Dop.Channel"
-  "R.Channel")
 
 (sdedr:define-constant-profile-region
   "Place.Source"
   "Dop.Source"
   "R.Source")
 
+(sdedr:define-constant-profile
+  "Dop.Drain"
+  "ArsenicActiveConcentration"
+  1e20)
+
 (sdedr:define-constant-profile-region
   "Place.Drain"
   "Dop.Drain"
   "R.Drain")
 
-; 7. CONTACTS
-; Reconstructed section: original contact syntax not recovered
+; 7. CONTACT SETS
 
-; Contact definitions must be added and verified
-; against the original SDE contact configuration.
+(sdegeo:define-contact-set
+  "source" 4 (color:rgb 1 0 0) "##")
+
+(sdegeo:define-contact-set
+  "drain" 4 (color:rgb 0 0 1) "##")
+
+(sdegeo:define-contact-set
+  "gate" 4 (color:rgb 0 1 0) "##")
+
+; 8. CONTACT ASSIGNMENTS
+
+(sdegeo:set-contact
+  (find-face-id (position 0.000 0.000 0.020))
+  "source")
+
+(sdegeo:set-contact
+  (find-face-id (position 0.100 0.000 0.020))
+  "drain")
+
+(sdegeo:set-contact
+  (find-face-id (position 0.050 0.000 0.062))
+  "gate")
+
+; 9. SAVE STRUCTURE
+
+(sde:save-model "finfet_structure_restored")
+
+; END
