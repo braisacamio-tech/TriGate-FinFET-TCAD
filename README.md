@@ -78,6 +78,9 @@ TriGate-FinFET-TCAD/
 - Study the impact of fin dimensions on electrical performance.
 - Investigate device behaviour under different bias conditions.
 
+## Disclaimer
+
+This project is intended for educational and academic purposes only. Simulation results are based on the defined device structure, doping profiles, physical models, and bias conditions used in Sentaurus TCAD. The reported values are simulation-specific and may differ from experimental or fabricated device characteristics.
 ## Conclusion
 
 This project demonstrates the design and electrical characterization of a 3D Tri-Gate FinFET using Synopsys Sentaurus TCAD. It provides practical experience in semiconductor device modelling, 3D mesh generation, electrical simulation, and device performance analysis.on outputs, not measured silicon-device data.
